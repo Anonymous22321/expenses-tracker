@@ -9,15 +9,12 @@ class ExpenseViewModel extends GetxController with WidgetsBindingObserver {
   final StorageService _storageService = Get.find<StorageService>();
   final _uuid = const Uuid();
 
-  // Master list of all expenses (current + archived months)
   final RxList<ExpenseModel> allExpenses = <ExpenseModel>[].obs;
 
-  // Active viewing month in 'yyyy-MM' format
   final RxString selectedMonth = ''.obs;
   final RxDouble monthlyBudget = 2000.0.obs;
   final Rx<ExpenseCategory?> selectedFilterCategory = Rx<ExpenseCategory?>(null);
 
-  // Form Controllers
   final titleController = TextEditingController();
   final amountController = TextEditingController();
   final Rx<ExpenseCategory> selectedCategory = ExpenseCategory.food.obs;
@@ -75,7 +72,6 @@ class ExpenseViewModel extends GetxController with WidgetsBindingObserver {
     }
   }
 
-  // Sorted list of available months ('yyyy-MM'), newest first
   List<String> get availableMonths {
     final months = <String>{currentYearMonth};
     for (final expense in allExpenses) {
@@ -85,14 +81,12 @@ class ExpenseViewModel extends GetxController with WidgetsBindingObserver {
     return sorted;
   }
 
-  // Expenses belonging strictly to the selected month
   List<ExpenseModel> get monthExpenses {
     return allExpenses
         .where((e) => DateFormat('yyyy-MM').format(e.date) == selectedMonth.value)
         .toList();
   }
 
-  // Expenses filtered by both selected month and selected category
   List<ExpenseModel> get filteredExpenses {
     final items = monthExpenses;
     if (selectedFilterCategory.value == null) return items;
