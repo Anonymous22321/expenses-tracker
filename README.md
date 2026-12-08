@@ -6,9 +6,11 @@ A clean, offline-first personal finance and expense tracking mobile application 
 
 * **Expense Management:** Add new expenses with title, amount, and category, or swipe left to delete existing entries with an instant **Undo** action.
 * **Monthly Budget Tracking:** Set and update a monthly budget with real-time calculation of total spent and remaining balance.
+* **Automatic Monthly Archiving:** Automatically rolls over to a fresh month when a new calendar month begins while preserving past months' history and budget snapshots.
 * **Visual Budget Alerts:** The balance card dynamically shifts color when spending exceeds the set monthly budget.
 * **Category Filtering:** Filter transactions effortlessly across categories (*Food, Transport, Shopping, Bills, Entertainment, Other*).
 * **Offline Persistence:** All expenses and budget settings are persisted locally on the device using `GetStorage`.
+
 
 ## Tech Stack & Packages
 
@@ -17,6 +19,13 @@ A clean, offline-first personal finance and expense tracking mobile application 
 * **State Management, DI & Navigation:** [`get`](https://pub.dev/packages/get)
 * **Local Storage:** [`get_storage`](https://pub.dev/packages/get_storage)
 * **Formatting & IDs:** [`intl`](https://pub.dev/packages/intl), [`uuid`](https://pub.dev/packages/uuid)
+
+
+## Download
+
+> **[Download Masroufi v1.0.0 (Android APK)](https://github.com/Anonymous22321/expenses-tracker/releases/download/v1.0.0/app-release.apk)**  
+> *Or view all versions on the [Releases Page](https://github.com/Anonymous22321/expenses-tracker/releases/latest).*
+
 
 ## Project Structure
 
